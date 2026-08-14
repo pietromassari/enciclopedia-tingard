@@ -1,55 +1,1572 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="it">
-<head>
-    <meta charset="UTF-8">
-    <title>Enciclopedia Tingard</title>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Enciclopedia Tingard — Ultima Edizione Conservata</title>
+    <meta
+      name="description"
+      content="L'Enciclopedia Tingard: cinque Libri sull'Ardore, sulle Opere, sulle Fiamme, sui Creatori e sul Peso. Custodita da Bjornn, Custode del Freljord."
+    />
+    <meta name="theme-color" content="#0b0a09" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <a class="salta-link" href="#prefazione">Salta al contenuto</a>
 
-    <link rel="stylesheet" href="style.css">
-</head>
+    <!-- ===================== Sprite SVG ===================== -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <!-- marchio: incudine, fiamma, runa -->
+        <symbol id="glifo-marchio" viewBox="0 0 48 48">
+          <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M24 4c3.4 4.2 5 7.6 5 10.6 0 2.6-1.8 4-1.8 6.2 0 1.6 1 2.7 1 2.7-3-.5-4.6-2.4-4.6-5 0-2.4 1.4-4 1.4-6.2 0-1.6-.6-3.3-2-5.1" />
+            <path d="M19.6 13.2c-1.6 2.6-2.4 4.9-2.4 7 0 4 2.8 6.7 6.8 6.7s6.8-2.6 6.8-6.4" opacity=".55" />
+            <path d="M12 31h24l-3.4 4.4H15.4z" />
+            <path d="M15.4 35.4h17.2V38H15.4z" />
+            <path d="M9 31c2.4-2 5-3 8-3M39 31c-2.4-2-5-3-8-3" />
+            <path d="M20 42h8" />
+            <path d="M24 38v4" />
+          </g>
+        </symbol>
 
-<body>
+        <!-- silhouette cornuta del Custode -->
+        <symbol id="glifo-custode" viewBox="0 0 32 32">
+          <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9.5 12.5C6.5 11.5 4.5 9 4 5.5c3 .5 5.4 2.2 6.8 4.6" />
+            <path d="M22.5 12.5c3-1 5-3.5 5.5-7-3 .5-5.4 2.2-6.8 4.6" />
+            <path d="M16 8.5c3.6 0 6.5 2.9 6.5 6.5 0 2.4-.7 3.6-1.4 5-.6 1.2-.9 2.2-.9 3.5h-8.4c0-1.3-.3-2.3-.9-3.5-.7-1.4-1.4-2.6-1.4-5 0-3.6 2.9-6.5 6.5-6.5z" />
+            <path d="M12.8 26.5h6.4M13.4 29h5.2" />
+          </g>
+        </symbol>
 
-<div id="snow"></div>
+        <!-- fiamme -->
+        <symbol id="fi-ceneri" viewBox="0 0 32 32">
+          <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <path d="M6 24h20M8.5 27.5h15" />
+            <path d="M16 5c2.5 3.4 3.8 6 3.8 8.2 0 3-2 4.4-2 6.6M13 10.5c-1.4 2.3-2 4.2-2 5.9 0 2 .8 3.4 1.8 4.4" />
+          </g>
+        </symbol>
+        <symbol id="fi-possesso" viewBox="0 0 32 32">
+          <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <circle cx="14" cy="14" r="8" />
+            <path d="M20 20l6.5 6.5" />
+            <path d="M14 9.5c-2.5 0-4.5 2-4.5 4.5" />
+          </g>
+        </symbol>
+        <symbol id="fi-forgia" viewBox="0 0 32 32">
+          <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 3c4 5 6 8.6 6 11.6 0 3-2.2 4.6-2.2 7 0 1.8 1.2 3 1.2 3-4-.6-6-3-6-6 0-2.6 1.6-4.4 1.6-6.8 0-1.8-.7-3.6-2.6-5.4" />
+            <path d="M11 12c-1.8 2.8-2.6 5.2-2.6 7.4 0 4.4 3.4 7.6 7.6 7.6s7.6-3 7.6-7.2" opacity=".6" />
+          </g>
+        </symbol>
+        <symbol id="fi-martello" viewBox="0 0 32 32">
+          <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 9.5h11v6H6z" />
+            <path d="M17 12.5h4l6 13.5-3 1.5-7-12z" />
+            <path d="M8.5 15.5v3M14.5 15.5v3" />
+          </g>
+        </symbol>
+        <symbol id="fi-guerra" viewBox="0 0 32 32">
+          <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 4l14 14M23 4L9 18" />
+            <path d="M6 22l4 4M26 22l-4 4" />
+            <path d="M13 22h6" />
+          </g>
+        </symbol>
+        <symbol id="fi-tempesta" viewBox="0 0 32 32">
+          <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 11h14M9 16h16M5 21h12" />
+            <path d="M20 15l-4 12 9-14-4 0" />
+          </g>
+        </symbol>
+        <symbol id="fi-settima" viewBox="0 0 32 32">
+          <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="3 3">
+            <path d="M16 4c4 5 6 8.6 6 11.8 0 5-3.4 8.2-8 8.2S6 21 6 16.6" />
+            <path d="M16 27v2" />
+          </g>
+        </symbol>
 
-<main class="hero">
+        <!-- arti -->
+        <symbol id="ar-fabbro" viewBox="0 0 32 32">
+          <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 8h12v6H5z" />
+            <path d="M17 11h3.5l6.5 14-3.5 1.6L17 14z" />
+            <path d="M8 14v3M14 14v3" />
+          </g>
+        </symbol>
+        <symbol id="ar-medico" viewBox="0 0 32 32">
+          <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M27 5l-13 13-3.5 3.5" />
+            <path d="M14 18l-3-3 13-10z" />
+            <path d="M10.5 21.5L5 27" />
+            <path d="M5 27l1.5-4.5" />
+          </g>
+        </symbol>
+        <symbol id="ar-ingegnere" viewBox="0 0 32 32">
+          <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 4v24" />
+            <path d="M16 4L7 27M16 4l9 23" />
+            <path d="M11 18h10" />
+            <circle cx="16" cy="4" r="1.8" />
+          </g>
+        </symbol>
+        <symbol id="ar-artista" viewBox="0 0 32 32">
+          <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 4l6 6-11 11-6-6z" />
+            <path d="M11 15l-3.5 8.5L16 20" />
+            <path d="M7.5 23.5L4 28" />
+          </g>
+        </symbol>
+        <symbol id="ar-cuoco" viewBox="0 0 32 32">
+          <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 4v14" />
+            <path d="M11 18h18c0 5-4 9-9 9s-9-4-9-9z" />
+            <path d="M20 4c2.5 0 4.5 1.6 4.5 3.6" />
+          </g>
+        </symbol>
+        <symbol id="ar-marinaio" viewBox="0 0 32 32">
+          <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="16" cy="16" r="10" />
+            <circle cx="16" cy="16" r="3.5" />
+            <path d="M16 6V2.5M16 26v3.5M6 16H2.5M26 16h3.5M9 9L6.5 6.5M23 23l2.5 2.5M23 9l2.5-2.5M9 23l-2.5 2.5" />
+          </g>
+        </symbol>
+        <symbol id="ar-maestro" viewBox="0 0 32 32">
+          <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 9c-3-2.5-6.5-3.5-12-3.5v17C9.5 22.5 13 23.5 16 26c3-2.5 6.5-3.5 12-3.5v-17c-5.5 0-9 1-12 3.5z" />
+            <path d="M16 9v17" />
+          </g>
+        </symbol>
+        <symbol id="ar-guerriero" viewBox="0 0 32 32">
+          <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 3l3 4v13h-6V7z" />
+            <path d="M9 20h14" />
+            <path d="M16 20v6" />
+            <path d="M13 26h6" />
+          </g>
+        </symbol>
+        <symbol id="ar-custode" viewBox="0 0 32 32">
+          <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="6.5" />
+            <path d="M15.5 15.5L27 27" />
+            <path d="M22 22l-3 3M25 25l-3 3" />
+          </g>
+        </symbol>
+        <symbol id="ar-costruttore" viewBox="0 0 32 32">
+          <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 4l6 6-4 3-5-5z" />
+            <path d="M19 8L5 19l7 7 11-14z" />
+          </g>
+        </symbol>
+      </defs>
+    </svg>
 
+    <!-- ===================== Braci e avanzamento ===================== -->
+    <canvas id="braci" aria-hidden="true"></canvas>
+    <div class="progresso" id="progresso" role="presentation"></div>
 
-    <div class="embers">
+    <!-- ===================== Navigazione ===================== -->
+    <nav class="nav" id="nav" aria-label="Indice dell'Enciclopedia">
+      <a class="nav__marchio" href="#cima" aria-label="Enciclopedia Tingard — torna in cima">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#glifo-marchio" /></svg>
+        <span class="nav__marchio-testo">Tingard<span>Enciclopedia</span></span>
+      </a>
 
-    <div class="ember"></div>
-    <div class="ember"></div>
-    <div class="ember"></div>
+      <button
+        class="nav__toggle"
+        id="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="nav-lista"
+        aria-label="Apri l'indice"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
 
+      <ul class="nav__lista" id="nav-lista">
+        <li><a class="nav__link" href="#prefazione">Prefazione</a></li>
+        <li><a class="nav__link" href="#libro-i">Libro I — Dell'Ardore</a></li>
+        <li><a class="nav__link" href="#libro-ii">Libro II — Delle Opere</a></li>
+        <li><a class="nav__link" href="#fiamme">Le Sei Fiamme</a></li>
+        <li><a class="nav__link" href="#arti">Le Arti</a></li>
+        <li><a class="nav__link" href="#libro-v">Libro V — Del Peso</a></li>
+        <li><a class="nav__link" href="#appendici">Appendici</a></li>
+        <li><a class="nav__link" href="#custode">Il Custode</a></li>
+      </ul>
+
+      <p class="nav__piede">Ultima Edizione<br />Conservata</p>
+    </nav>
+
+    <div class="contenuto" id="cima">
+      <!-- ===================== Hero ===================== -->
+      <header class="hero" id="hero">
+        <div class="hero__media">
+          <video
+            id="hero-video"
+            autoplay
+            muted
+            loop
+            playsinline
+            poster="assets/hero_forgia.jpg"
+            aria-label="Braci che si alzano dalla forgia dei Tingard"
+          >
+            <source src="assets/hero_embers.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="hero__velo"></div>
+
+        <div class="hero__interno">
+          <p class="etichetta">Freljord · Nuovo Mondo</p>
+          <h1 class="hero__titolo">Enciclopedia Tingard<em>Ultima Edizione Conservata</em></h1>
+          <p class="hero__sottotitolo">
+            «Le fiamme più importanti non sono quelle che illuminano. Sono quelle che sopravvivono.»
+          </p>
+          <p class="hero__meta">Cinque Libri · Due Appendici · Un Ardore</p>
+        </div>
+
+        <a class="hero__giu" href="#prefazione">
+          <span>Apri il tomo</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <path d="M12 4v15M6 13l6 6 6-6" />
+          </svg>
+        </a>
+      </header>
+
+      <!-- ===================== Prefazione ===================== -->
+      <section class="sezione" id="prefazione" aria-labelledby="t-prefazione">
+        <div class="involucro">
+          <div class="colonna--centro rivela">
+            <header class="testata" style="text-align: center">
+              <p class="testata__numero">Prefazione</p>
+              <h2 class="testata__titolo" id="t-prefazione">L'Ultima Brace</h2>
+            </header>
+
+            <div class="prosa">
+              <p class="citazione citazione--larga" style="margin-inline: auto">
+                Le fiamme più importanti non sono quelle che illuminano.<br />Sono quelle che sopravvivono.
+              </p>
+              <p>I Tingard affidarono la propria eredità agli insegnamenti.</p>
+              <p>L'Ardore è la scelta di migliorare una condizione esistente.</p>
+              <p>
+                Se queste pagine vi aiuteranno a compiere quella scelta, allora avranno assolto il proprio compito.
+              </p>
+            </div>
+
+            <div class="rombo" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2">
+                <path d="M7 1l6 6-6 6-6-6z" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== LIBRO I ===================== -->
+      <section class="sezione sezione--alterna" id="libro-i" aria-labelledby="t-libro-i">
+        <div class="involucro">
+          <figure class="apertura rivela">
+            <img src="assets/hero_forgia.jpg" alt="La forgia dei Tingard: metallo incandescente battuto sull'incudine" />
+            <div class="apertura__velo"></div>
+            <figcaption class="apertura__testo">
+              <div class="testata">
+                <p class="testata__numero">Libro Primo</p>
+                <h2 class="testata__titolo" id="t-libro-i">
+                  Dell'Ardore<small>che anima ogni Opera</small>
+                </h2>
+              </div>
+            </figcaption>
+          </figure>
+
+          <div class="colonna">
+            <article class="capitolo rivela">
+              <h3 class="capitolo__titolo"><span class="indice">Prologo</span></h3>
+              <div class="prosa">
+                <p>
+                  Molti uomini trascorrono l'intera esistenza imparando un'Arte.<br />
+                  Pochi comprendono che nessuna di queste cose rappresenta il vero inizio.
+                </p>
+                <p>
+                  Prima della mano. Prima dello strumento. Prima dell'opera.<br />
+                  <span class="evidenza">Esiste una scelta.</span>
+                </p>
+                <p>Decidere che il mondo possa essere migliore di come lo si è trovato.</p>
+                <ul class="versi">
+                  <li>Da questa convinzione nasce ogni Arte.</li>
+                  <li>Da questa convinzione nasce ogni Opera.</li>
+                  <li>Da questa convinzione nasce l'Ardore.</li>
+                </ul>
+                <blockquote class="citazione">
+                  <p>«Chi non desidera migliorare nulla non creerà mai nulla di valore.»</p>
+                </blockquote>
+              </div>
+            </article>
+
+            <article class="capitolo rivela">
+              <h3 class="capitolo__titolo"><span class="indice">Capitolo I</span>Cos'è l'Ardore</h3>
+              <div class="prosa">
+                <p>L'Ardore non è passione, entusiasmo o ambizione.</p>
+                <p class="evidenza">L'Ardore è la volontà di migliorare una condizione esistente.</p>
+                <ul class="versi">
+                  <li>Un medico migliora una vita.</li>
+                  <li>Un marinaio migliora una rotta.</li>
+                  <li>Un maestro migliora un allievo.</li>
+                  <li>Un fabbro migliora una materia.</li>
+                </ul>
+                <p>Per questo motivo i Tingard non chiedevano: «Che cosa sai fare?»</p>
+                <p>Chiedevano: <span class="evidenza">«Che cosa stai cercando di migliorare?»</span></p>
+              </div>
+              <aside class="nota">
+                <svg class="nota__glifo" viewBox="0 0 32 32" aria-hidden="true"><use href="#glifo-custode" /></svg>
+                <span class="nota__etichetta">Nota del Custode</span>
+                <p>
+                  «Ho visto uomini diventare eccellenti in lavori che odiavano. È una forma di sconfitta che pochi
+                  riconoscono.»
+                </p>
+                <span class="nota__firma">— Bjornn<span>Custode del Freljord</span></span>
+              </aside>
+            </article>
+
+            <article class="capitolo rivela">
+              <h3 class="capitolo__titolo"><span class="indice">Capitolo II</span>Il Grande Equivoco</h3>
+              <div class="prosa">
+                <p>
+                  L'entusiasmo accende il primo fuoco.<br />
+                  L'Ardore mantiene acceso l'ultimo.
+                </p>
+                <blockquote class="citazione">
+                  <p>«L'Ardore non è la volontà di iniziare. È la volontà di continuare.»</p>
+                  <p>«Ogni uomo ama il risultato. Pochi amano il processo.»</p>
+                </blockquote>
+                <p>
+                  I Tingard rispettavano il processo.<br />
+                  Perché il processo forma il Creatore.
+                </p>
+              </div>
+              <aside class="nota">
+                <svg class="nota__glifo" viewBox="0 0 32 32" aria-hidden="true"><use href="#glifo-custode" /></svg>
+                <span class="nota__etichetta">Nota del Custode</span>
+                <p>
+                  «Le opere migliori che abbia mai creato sono nate in giorni in cui non avevo alcuna voglia di
+                  lavorare.»
+                </p>
+                <span class="nota__firma">— Bjornn<span>Custode del Freljord</span></span>
+              </aside>
+            </article>
+
+            <article class="capitolo rivela">
+              <h3 class="capitolo__titolo"><span class="indice">Capitolo III</span>I Tre Pilastri</h3>
+              <div class="prosa">
+                <p><span class="evidenza">Primo Pilastro: Lo Scopo.</span><br />«Nulla va creato senza una ragione.»</p>
+                <p>
+                  <span class="evidenza">Secondo Pilastro: La Disciplina.</span><br />«Il talento apre la porta. La
+                  disciplina la attraversa.»
+                </p>
+                <p>
+                  <span class="evidenza">Terzo Pilastro: La Responsabilità.</span><br />«Chi crea assume un debito.»
+                </p>
+              </div>
+              <aside class="nota">
+                <svg class="nota__glifo" viewBox="0 0 32 32" aria-hidden="true"><use href="#glifo-custode" /></svg>
+                <span class="nota__etichetta">Nota del Custode</span>
+                <p>«Molti desiderano creare. Pochi desiderano rispondere delle conseguenze.»</p>
+                <span class="nota__firma">— Bjornn<span>Custode del Freljord</span></span>
+              </aside>
+            </article>
+          </div>
+
+          <!-- Prova dell'Ardore -->
+          <article class="capitolo rivela" style="border-top: 0">
+            <div class="colonna">
+              <h3 class="capitolo__titolo"><span class="indice">Capitolo IV</span>Della Prova dell'Ardore</h3>
+              <div class="prosa"><p>Ogni Maestro poneva una domanda:</p></div>
+            </div>
+
+            <div class="prova" id="prova">
+              <p class="etichetta etichetta--oro">La Prova dell'Ardore</p>
+              <blockquote class="prova__domanda">
+                «Continueresti quest'opera se nessuno sapesse che è stata realizzata da te?»
+              </blockquote>
+
+              <div class="prova__scelte" role="group" aria-label="Rispondi alla Prova dell'Ardore">
+                <button class="prova__btn" type="button" id="prova-si" data-risposta="si" aria-pressed="false" aria-controls="prova-esito">
+                  Sì
+                </button>
+                <button class="prova__btn" type="button" id="prova-no" data-risposta="no" aria-pressed="false" aria-controls="prova-esito">
+                  No
+                </button>
+              </div>
+
+              <div class="prova__esito" id="prova-esito" aria-live="polite" data-visibile="false">
+                <p id="prova-testo"></p>
+                <p class="prova__massima" id="prova-massima"></p>
+              </div>
+            </div>
+
+            <div class="colonna">
+              <div class="prosa">
+                <p>Chi crea soltanto per essere ricordato serve sé stesso.<br />Non la propria opera.</p>
+              </div>
+              <div class="massima">
+                <span class="massima__etichetta">Massima</span>
+                <p>«L'ego cerca applausi. L'Ardore cerca miglioramenti.»</p>
+              </div>
+            </div>
+          </article>
+
+          <div class="colonna">
+            <article class="capitolo rivela">
+              <h3 class="capitolo__titolo"><span class="indice">Capitolo V</span>Dell'Eredità</h3>
+              <div class="prosa">
+                <ul class="versi">
+                  <li>Ogni opera termina.</li>
+                  <li>Ogni creatore termina.</li>
+                  <li>Ogni civiltà termina.</li>
+                </ul>
+                <p>
+                  I Tingard non misuravano il valore di una creazione dalla sua durata.<br />
+                  La misuravano dalla sua capacità di continuare a generare valore.
+                </p>
+                <blockquote class="citazione"><p>«Che cosa continuerà a esistere grazie a me?»</p></blockquote>
+              </div>
+              <div class="massima">
+                <span class="massima__etichetta">Grande Massima</span>
+                <p>«L'opera più importante non è quella che costruisci.<br />È quella che continuerà a esistere senza di te.»</p>
+              </div>
+              <aside class="nota">
+                <svg class="nota__glifo" viewBox="0 0 32 32" aria-hidden="true"><use href="#glifo-custode" /></svg>
+                <span class="nota__etichetta">Ultima Nota del Custode</span>
+                <p>
+                  «Quando ero giovane credevo che l'Ardore fosse una fiamma.<br />
+                  Oggi penso che sia una catena.<br />
+                  Finché questa catena continua, nessun Tingard è davvero scomparso.»
+                </p>
+                <span class="nota__firma">— Bjornn<span>Custode del Freljord</span></span>
+              </aside>
+            </article>
+
+            <article class="capitolo rivela">
+              <h3 class="capitolo__titolo"><span class="indice">Chiusura</span>Chiusura del Libro Primo</h3>
+              <div class="prosa">
+                <p>Ora conosci l'Ardore.</p>
+                <p>Non perché tu lo possieda.<br />Ma perché sai riconoscerlo.</p>
+                <p class="evidenza">Custodiscilo.<br />Alimentalo.</p>
+                <p>E ricorda:</p>
+                <p>
+                  nessuna Arte potrà mai renderti un Creatore.<br />
+                  Soltanto le tue scelte potranno farlo.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== LIBRO II ===================== -->
+      <section class="sezione" id="libro-ii" aria-labelledby="t-libro-ii">
+        <div class="involucro">
+          <figure class="apertura rivela">
+            <img src="assets/libro_opere.jpg" alt="Utensili, legno e metallo nell'officina di un Creatore Tingard" />
+            <div class="apertura__velo"></div>
+            <figcaption class="apertura__testo">
+              <div class="testata">
+                <p class="testata__numero">Libro Secondo</p>
+                <h2 class="testata__titolo" id="t-libro-ii">Delle Opere</h2>
+              </div>
+            </figcaption>
+          </figure>
+
+          <div class="colonna">
+            <article class="capitolo rivela">
+              <h3 class="capitolo__titolo"><span class="indice">Introduzione</span></h3>
+              <div class="prosa">
+                <blockquote class="citazione">
+                  <p>«Ogni uomo costruisce qualcosa.<br />La differenza consiste nel decidere se costruirlo bene.»</p>
+                </blockquote>
+                <p>
+                  Molti credono di poter scegliere se lasciare o meno un'eredità.<br />
+                  I Tingard consideravano impossibile questa scelta.
+                </p>
+                <ul class="versi">
+                  <li>Ogni uomo lascia una traccia.</li>
+                  <li>Ogni parola modifica qualcuno.</li>
+                  <li>Ogni decisione modifica una direzione.</li>
+                </ul>
+              </div>
+              <div class="assioma">
+                <span class="massima__etichetta">Assioma Fondamentale</span>
+                <p>«Nessun uomo attraversa il mondo senza modificarlo.»</p>
+              </div>
+            </article>
+
+            <article class="capitolo rivela">
+              <h3 class="capitolo__titolo"><span class="indice">Capitolo I</span>Dell'Opera delle Mani</h3>
+              <div class="prosa">
+                <p>Fra tutte le opere, questa è la più semplice da riconoscere.</p>
+                <ul class="versi">
+                  <li>Una casa.</li>
+                  <li>Una nave.</li>
+                  <li>Una lama.</li>
+                  <li>Un ponte.</li>
+                </ul>
+                <p>
+                  Le opere materiali sono il riflesso visibile di qualcosa di invisibile: competenza, disciplina e
+                  intenzione.
+                </p>
+              </div>
+              <div class="massima">
+                <span class="massima__etichetta">Massima</span>
+                <p>«L'opera finita mostra il risultato. Non mostra il Creatore.»</p>
+              </div>
+              <aside class="nota">
+                <svg class="nota__glifo" viewBox="0 0 32 32" aria-hidden="true"><use href="#glifo-custode" /></svg>
+                <span class="nota__etichetta">Nota del Custode</span>
+                <p>
+                  «Molti giudicano un martello dal metallo. Pochi dal numero di anni necessari per imparare a usarlo.»
+                </p>
+                <span class="nota__firma">— Bjornn<span>Custode del Freljord</span></span>
+              </aside>
+            </article>
+
+            <article class="capitolo rivela">
+              <h3 class="capitolo__titolo"><span class="indice">Capitolo II</span>Dell'Opera della Mente</h3>
+              <div class="prosa">
+                <p>Vi sono opere che non occupano spazio.</p>
+                <ul class="versi">
+                  <li>Un'idea.</li>
+                  <li>Una teoria.</li>
+                  <li>Una scoperta.</li>
+                  <li>Un metodo.</li>
+                </ul>
+                <p>Una buona idea può sopravvivere a migliaia di oggetti.</p>
+              </div>
+              <div class="massima">
+                <span class="massima__etichetta">Massima</span>
+                <p>«Sapere non significa comprendere.»</p>
+              </div>
+              <aside class="nota">
+                <svg class="nota__glifo" viewBox="0 0 32 32" aria-hidden="true"><use href="#glifo-custode" /></svg>
+                <span class="nota__etichetta">Nota del Custode</span>
+                <p>«Ho conosciuto studiosi capaci di spiegare una nave senza essere in grado di navigarla.»</p>
+                <span class="nota__firma">— Bjornn<span>Custode del Freljord</span></span>
+              </aside>
+            </article>
+
+            <article class="capitolo rivela">
+              <h3 class="capitolo__titolo"><span class="indice">Capitolo III</span>Dell'Opera del Cuore</h3>
+              <div class="prosa">
+                <p>Le opere più difficili non sono costruite con strumenti.</p>
+                <p class="evidenza">Sono costruite con le persone.</p>
+                <ul class="versi">
+                  <li>Un allievo incoraggiato.</li>
+                  <li>Un amico sostenuto.</li>
+                  <li>Una famiglia protetta.</li>
+                </ul>
+              </div>
+              <div class="massima">
+                <span class="massima__etichetta">Massima</span>
+                <p>«Le opere più fragili sono spesso le più preziose.»</p>
+              </div>
+              <aside class="nota">
+                <svg class="nota__glifo" viewBox="0 0 32 32" aria-hidden="true"><use href="#glifo-custode" /></svg>
+                <span class="nota__etichetta">Nota del Custode</span>
+                <p>«E anche le più difficili da riparare.»</p>
+                <span class="nota__firma">— Bjornn<span>Custode del Freljord</span></span>
+              </aside>
+            </article>
+
+            <article class="capitolo rivela">
+              <h3 class="capitolo__titolo"><span class="indice">Capitolo IV</span>Dell'Opera del Dovere</h3>
+              <div class="prosa">
+                <p>Non tutte le opere vengono scelte.</p>
+                <p class="evidenza">Alcune vengono ricevute.</p>
+                <ul class="versi">
+                  <li>Una promessa.</li>
+                  <li>Un incarico.</li>
+                  <li>Una responsabilità.</li>
+                </ul>
+              </div>
+              <div class="massima">
+                <span class="massima__etichetta">Massima</span>
+                <p>«La responsabilità continua ad esistere anche quando l'entusiasmo è scomparso.»</p>
+              </div>
+              <aside class="nota">
+                <svg class="nota__glifo" viewBox="0 0 32 32" aria-hidden="true"><use href="#glifo-custode" /></svg>
+                <span class="nota__etichetta">Nota del Custode</span>
+                <p>«È il motivo per cui molte opere importanti vengono completate da persone stanche.»</p>
+                <span class="nota__firma">— Bjornn<span>Custode del Freljord</span></span>
+              </aside>
+            </article>
+
+            <article class="capitolo rivela">
+              <h3 class="capitolo__titolo"><span class="indice">Capitolo V</span>Dell'Opera Finale</h3>
+              <div class="prosa">
+                <p>L'Opera Finale non è un oggetto.</p>
+                <p class="evidenza">È la persona che si diventa.</p>
+              </div>
+              <div class="massima">
+                <span class="massima__etichetta">Grande Massima</span>
+                <p>«L'opera più importante che realizzerai sarà sempre te stesso.»</p>
+              </div>
+            </article>
+
+            <article class="capitolo rivela">
+              <h3 class="capitolo__titolo"><span class="indice">Capitolo VI</span>Dell'Errore</h3>
+              <div class="prosa"><p>Nessun Creatore può evitarlo.</p></div>
+              <div class="massima">
+                <span class="massima__etichetta">Massima</span>
+                <p>«L'errore riconosciuto diventa insegnamento.<br />L'errore nascosto diventa rovina.»</p>
+              </div>
+            </article>
+
+            <article class="capitolo rivela">
+              <h3 class="capitolo__titolo"><span class="indice">Capitolo VII</span>Del Fallimento</h3>
+              <div class="prosa">
+                <p>L'errore è una crepa.<br />Il fallimento è un crollo.</p>
+              </div>
+              <div class="massima">
+                <span class="massima__etichetta">Massima</span>
+                <p>«Le statue sono perfette.<br />Ma le statue non imparano.»</p>
+              </div>
+              <aside class="nota">
+                <svg class="nota__glifo" viewBox="0 0 32 32" aria-hidden="true"><use href="#glifo-custode" /></svg>
+                <span class="nota__etichetta">Nota del Custode</span>
+                <p>«Ho imparato più da una forgia esplosa che da dieci perfettamente riuscite.»</p>
+                <span class="nota__firma">— Bjornn<span>Custode del Freljord</span></span>
+              </aside>
+            </article>
+
+            <article class="capitolo rivela">
+              <h3 class="capitolo__titolo"><span class="indice">Capitolo VIII</span>Della Correzione</h3>
+              <div class="prosa"><p>La correzione permette di continuare.</p></div>
+              <div class="massima">
+                <span class="massima__etichetta">Massima</span>
+                <p>«Correggere un'opera è difficile.<br />Correggere sé stessi lo è ancora di più.»</p>
+              </div>
+            </article>
+
+            <article class="capitolo rivela">
+              <h3 class="capitolo__titolo"><span class="indice">Chiusura</span>Chiusura del Libro Secondo</h3>
+              <div class="prosa">
+                <p>Quando un uomo giunge al termine della propria vita, rimangono soltanto le sue Opere.</p>
+                <p>E ciò che esse continuano a generare.</p>
+                <blockquote class="citazione">
+                  <p>«Costruisci come se la tua Opera dovesse sopravviverti.<br />Perché potrebbe farlo.»</p>
+                </blockquote>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== LIBRO III — LE SEI FIAMME ===================== -->
+      <section class="sezione sezione--alterna" id="fiamme" aria-labelledby="t-fiamme">
+        <div class="involucro">
+          <header class="testata rivela">
+            <p class="testata__numero">Libro Terzo</p>
+            <h2 class="testata__titolo" id="t-fiamme">Delle Fiamme dell'Ardore<small>Le Sei Fiamme, e la Settima</small></h2>
+          </header>
+
+          <div class="colonna rivela">
+            <div class="prosa">
+              <blockquote class="citazione">
+                <p>«Nessun uomo è una sola cosa.<br />Chi tenta di esserlo finirà per spezzarsi.»</p>
+              </blockquote>
+              <p>Ogni uomo contiene molte possibilità, molte virtù e molte contraddizioni.</p>
+              <p>I Tingard studiavano le Sei Fiamme per comprendere queste forze interiori.</p>
+            </div>
+            <div class="assioma">
+              <span class="massima__etichetta">Assioma Fondamentale</span>
+              <p>«L'uomo che rifiuta una parte di sé finirà per esserne governato.»</p>
+            </div>
+          </div>
+
+          <div class="rivela" style="margin-top: 3rem">
+            <p class="etichetta etichetta--acciaio" style="margin-bottom: 1rem">Scegli una Fiamma</p>
+            <ul class="fiamme__selettore" role="tablist" aria-label="Le Fiamme dell'Ardore" id="fiamme-selettore">
+              <li role="presentation">
+                <button class="fiamma-btn" type="button" role="tab" id="tab-ceneri" aria-controls="pan-ceneri" aria-selected="true">
+                  <svg viewBox="0 0 32 32" aria-hidden="true"><use href="#fi-ceneri" /></svg>
+                  <span class="fiamma-btn__nome">Ceneri</span>
+                  <span class="fiamma-btn__ord">Capitolo I</span>
+                </button>
+              </li>
+              <li role="presentation">
+                <button class="fiamma-btn" type="button" role="tab" id="tab-possesso" aria-controls="pan-possesso" aria-selected="false" tabindex="-1">
+                  <svg viewBox="0 0 32 32" aria-hidden="true"><use href="#fi-possesso" /></svg>
+                  <span class="fiamma-btn__nome">Possesso</span>
+                  <span class="fiamma-btn__ord">Capitolo II</span>
+                </button>
+              </li>
+              <li role="presentation">
+                <button class="fiamma-btn" type="button" role="tab" id="tab-forgia" aria-controls="pan-forgia" aria-selected="false" tabindex="-1">
+                  <svg viewBox="0 0 32 32" aria-hidden="true"><use href="#fi-forgia" /></svg>
+                  <span class="fiamma-btn__nome">Forgia</span>
+                  <span class="fiamma-btn__ord">Capitolo III</span>
+                </button>
+              </li>
+              <li role="presentation">
+                <button class="fiamma-btn" type="button" role="tab" id="tab-martello" aria-controls="pan-martello" aria-selected="false" tabindex="-1">
+                  <svg viewBox="0 0 32 32" aria-hidden="true"><use href="#fi-martello" /></svg>
+                  <span class="fiamma-btn__nome">Martello</span>
+                  <span class="fiamma-btn__ord">Capitolo IV</span>
+                </button>
+              </li>
+              <li role="presentation">
+                <button class="fiamma-btn" type="button" role="tab" id="tab-guerra" aria-controls="pan-guerra" aria-selected="false" tabindex="-1">
+                  <svg viewBox="0 0 32 32" aria-hidden="true"><use href="#fi-guerra" /></svg>
+                  <span class="fiamma-btn__nome">Guerra</span>
+                  <span class="fiamma-btn__ord">Capitolo V</span>
+                </button>
+              </li>
+              <li role="presentation">
+                <button class="fiamma-btn" type="button" role="tab" id="tab-tempesta" aria-controls="pan-tempesta" aria-selected="false" tabindex="-1">
+                  <svg viewBox="0 0 32 32" aria-hidden="true"><use href="#fi-tempesta" /></svg>
+                  <span class="fiamma-btn__nome">Tempesta</span>
+                  <span class="fiamma-btn__ord">Capitolo VI</span>
+                </button>
+              </li>
+              <li role="presentation">
+                <button class="fiamma-btn fiamma-btn--settima" type="button" role="tab" id="tab-settima" aria-controls="pan-settima" aria-selected="false" tabindex="-1">
+                  <svg viewBox="0 0 32 32" aria-hidden="true"><use href="#fi-settima" /></svg>
+                  <span class="fiamma-btn__nome">La Settima</span>
+                  <span class="fiamma-btn__ord">Capitolo VII</span>
+                </button>
+              </li>
+            </ul>
+
+            <div class="fiamme__palco">
+              <div class="fiamme__figura" id="fiamme-figura">
+                <img src="assets/fiamma_ceneri.jpg" alt="Ceneri ancora calde in un braciere spento" data-fiamma="ceneri" data-attiva="true" />
+                <img src="assets/fiamma_possesso.jpg" alt="Mani che studiano un oggetto alla luce di una lanterna" data-fiamma="possesso" />
+                <img src="assets/fiamma_forgia.jpg" alt="Metallo incandescente estratto dalla forgia" data-fiamma="forgia" />
+                <img src="assets/fiamma_martello.jpg" alt="Martello da fabbro posato su una lama in lavorazione" data-fiamma="martello" />
+                <img src="assets/fiamma_guerra.jpg" alt="Lama sguainata sullo sfondo di un cielo ferrigno" data-fiamma="guerra" />
+                <img src="assets/fiamma_tempesta.jpg" alt="Tempesta glaciale che si abbatte sulla costa del Freljord" data-fiamma="tempesta" />
+                <div class="fiamme__settima-vuoto" id="settima-vuoto">
+                  <p>«Quella che in questo momento ti manca.»</p>
+                </div>
+              </div>
+
+              <div class="fiamme__pannelli">
+                <!-- Ceneri -->
+                <article class="fiamma-pannello" id="pan-ceneri" role="tabpanel" aria-labelledby="tab-ceneri" data-attiva="true">
+                  <p class="fiamma-pannello__cap">Capitolo I — Dell'Ardore delle Ceneri</p>
+                  <h3 class="fiamma-pannello__titolo">La Fiamma delle Ceneri</h3>
+                  <p class="fiamma-pannello__desc">La Fiamma del ricordo, della perdita e della malinconia.</p>
+                  <blockquote class="citazione">
+                    <p>«La cenere non è la morte del fuoco.<br />È la prova che esso è esistito.»</p>
+                  </blockquote>
+                  <div class="massima">
+                    <span class="massima__etichetta">Massima</span>
+                    <p>«Onora ciò che hai perduto.<br />Significa che era degno di essere amato.»</p>
+                  </div>
+                  <aside class="nota">
+                    <svg class="nota__glifo" viewBox="0 0 32 32" aria-hidden="true"><use href="#glifo-custode" /></svg>
+                    <span class="nota__etichetta">Nota del Custode</span>
+                    <p>«Oppure degno di essere difeso meglio.»</p>
+                    <span class="nota__firma">— Bjornn<span>Custode del Freljord</span></span>
+                  </aside>
+                </article>
+
+                <!-- Possesso -->
+                <article class="fiamma-pannello" id="pan-possesso" role="tabpanel" aria-labelledby="tab-possesso" hidden>
+                  <p class="fiamma-pannello__cap">Capitolo II — Dell'Ardore del Possesso</p>
+                  <h3 class="fiamma-pannello__titolo">La Fiamma del Possesso</h3>
+                  <p class="fiamma-pannello__desc">La Fiamma della ricerca e della comprensione.</p>
+                  <blockquote class="citazione"><p>«La curiosità è la prima scintilla della creazione.»</p></blockquote>
+                  <div class="massima">
+                    <span class="massima__etichetta">Massima</span>
+                    <p>«Comprendere una cosa non significa possederla.»</p>
+                  </div>
+                  <aside class="nota">
+                    <svg class="nota__glifo" viewBox="0 0 32 32" aria-hidden="true"><use href="#glifo-custode" /></svg>
+                    <span class="nota__etichetta">Nota del Custode</span>
+                    <p>«Molto discutibile.»</p>
+                    <span class="nota__firma">— Bjornn<span>Custode del Freljord</span></span>
+                  </aside>
+                </article>
+
+                <!-- Forgia -->
+                <article class="fiamma-pannello" id="pan-forgia" role="tabpanel" aria-labelledby="tab-forgia" hidden>
+                  <p class="fiamma-pannello__cap">Capitolo III — Dell'Ardore della Forgia</p>
+                  <h3 class="fiamma-pannello__titolo">La Fiamma della Forgia</h3>
+                  <p class="fiamma-pannello__desc">La Fiamma della realizzazione.</p>
+                  <blockquote class="citazione"><p>«Esiste una gioia che appartiene soltanto ai Creatori.»</p></blockquote>
+                  <div class="massima">
+                    <span class="massima__etichetta">Massima</span>
+                    <p>«Celebra il successo.<br />Domani dovrai tornare a lavorare.»</p>
+                  </div>
+                  <aside class="nota">
+                    <svg class="nota__glifo" viewBox="0 0 32 32" aria-hidden="true"><use href="#glifo-custode" /></svg>
+                    <span class="nota__etichetta">Nota del Custode</span>
+                    <p>«È probabilmente il consiglio che seguo meno.»</p>
+                    <span class="nota__firma">— Bjornn<span>Custode del Freljord</span></span>
+                  </aside>
+                </article>
+
+                <!-- Martello -->
+                <article class="fiamma-pannello" id="pan-martello" role="tabpanel" aria-labelledby="tab-martello" hidden>
+                  <p class="fiamma-pannello__cap">Capitolo IV — Dell'Ardore del Martello</p>
+                  <h3 class="fiamma-pannello__titolo">La Fiamma del Martello</h3>
+                  <p class="fiamma-pannello__desc">La Fiamma della correzione.</p>
+                  <blockquote class="citazione"><p>«Non tutto ciò che esiste deve rimanere immutato.»</p></blockquote>
+                  <div class="massima">
+                    <span class="massima__etichetta">Massima</span>
+                    <p>«Correggi l'errore.<br />Non la dignità di chi l'ha commesso.»</p>
+                  </div>
+                  <aside class="nota">
+                    <svg class="nota__glifo" viewBox="0 0 32 32" aria-hidden="true"><use href="#glifo-custode" /></svg>
+                    <span class="nota__etichetta">Nota del Custode</span>
+                    <p>«Più difficile di quanto sembri.»</p>
+                    <span class="nota__firma">— Bjornn<span>Custode del Freljord</span></span>
+                  </aside>
+                </article>
+
+                <!-- Guerra -->
+                <article class="fiamma-pannello" id="pan-guerra" role="tabpanel" aria-labelledby="tab-guerra" hidden>
+                  <p class="fiamma-pannello__cap">Capitolo V — Dell'Ardore della Guerra</p>
+                  <h3 class="fiamma-pannello__titolo">La Fiamma della Guerra</h3>
+                  <p class="fiamma-pannello__desc">La Fiamma della decisione.</p>
+                  <blockquote class="citazione"><p>«Esistono momenti in cui pensare non basta.»</p></blockquote>
+                  <div class="massima">
+                    <span class="massima__etichetta">Massima</span>
+                    <p>«La guerra è uno strumento.<br />Mai uno scopo.»</p>
+                  </div>
+                  <aside class="nota">
+                    <svg class="nota__glifo" viewBox="0 0 32 32" aria-hidden="true"><use href="#glifo-custode" /></svg>
+                    <span class="nota__etichetta">Nota del Custode</span>
+                    <p>«Alcuni ufficiali dovrebbero tatuarsela sulla fronte.»</p>
+                    <span class="nota__firma">— Bjornn<span>Custode del Freljord</span></span>
+                  </aside>
+                </article>
+
+                <!-- Tempesta -->
+                <article class="fiamma-pannello" id="pan-tempesta" role="tabpanel" aria-labelledby="tab-tempesta" hidden>
+                  <p class="fiamma-pannello__cap">Capitolo VI — Dell'Ardore della Tempesta</p>
+                  <h3 class="fiamma-pannello__titolo">La Fiamma della Tempesta</h3>
+                  <p class="fiamma-pannello__desc">La Fiamma del rischio e della verità.</p>
+                  <blockquote class="citazione"><p>«Ogni opera deve essere messa alla prova.»</p></blockquote>
+                  <div class="massima">
+                    <span class="massima__etichetta">Massima</span>
+                    <p>«Non temere la prova.<br />Temi una vita trascorsa ad evitarla.»</p>
+                  </div>
+                  <aside class="nota">
+                    <svg class="nota__glifo" viewBox="0 0 32 32" aria-hidden="true"><use href="#glifo-custode" /></svg>
+                    <span class="nota__etichetta">Nota del Custode</span>
+                    <p>«La maggior parte delle cicatrici nasce qui.»</p>
+                    <span class="nota__firma">— Bjornn<span>Custode del Freljord</span></span>
+                  </aside>
+                </article>
+
+                <!-- Settima -->
+                <article class="fiamma-pannello" id="pan-settima" role="tabpanel" aria-labelledby="tab-settima" hidden>
+                  <p class="fiamma-pannello__cap">Capitolo VII — Della Settima Fiamma</p>
+                  <h3 class="fiamma-pannello__titolo">La Settima Fiamma</h3>
+                  <p class="fiamma-pannello__desc">Nessuna immagine. Nessun nome. Soltanto un'assenza.</p>
+                  <div class="prosa">
+                    <p>Gli apprendisti chiedevano quale Fiamma fosse la più importante.</p>
+                    <p>I Maestri rispondevano:</p>
+                  </div>
+                  <blockquote class="citazione"><p>«Quella che in questo momento ti manca.»</p></blockquote>
+                  <div class="massima">
+                    <span class="massima__etichetta">Ultima Massima</span>
+                    <p>«L'uomo completo non spegne le proprie Fiamme.<br />Impara a farle ardere insieme.»</p>
+                  </div>
+                  <aside class="nota">
+                    <svg class="nota__glifo" viewBox="0 0 32 32" aria-hidden="true"><use href="#glifo-custode" /></svg>
+                    <span class="nota__etichetta">Ultima Nota del Custode</span>
+                    <p>«Sto ancora imparando.»</p>
+                    <span class="nota__firma">— Bjornn<span>Custode del Freljord</span></span>
+                  </aside>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <div class="colonna--centro rivela" style="text-align: center; margin-top: 4rem">
+            <p class="etichetta etichetta--oro">Chiusura del Libro Terzo</p>
+            <div class="prosa" style="margin-top: 1.5rem">
+              <p style="margin-inline: auto">Le Fiamme non sono nemiche.</p>
+              <p style="margin-inline: auto">Appartengono tutte allo stesso fuoco.</p>
+              <p style="margin-inline: auto">E quel fuoco prende un solo nome:</p>
+            </div>
+            <p
+              class="etichetta"
+              style="font-size: var(--text-lg); letter-spacing: 0.5em; margin-top: 2rem; color: var(--brace-calda)"
+            >
+              Ardore
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== LIBRO IV — LE ARTI ===================== -->
+      <section class="sezione" id="arti" aria-labelledby="t-arti">
+        <div class="involucro">
+          <figure class="apertura rivela">
+            <img src="assets/libro_creatori.jpg" alt="I Creatori Tingard al lavoro nelle botteghe del villaggio" />
+            <div class="apertura__velo"></div>
+            <figcaption class="apertura__testo">
+              <div class="testata">
+                <p class="testata__numero">Libro Quarto</p>
+                <h2 class="testata__titolo" id="t-arti">Dei Creatori<small>Le Dieci Arti</small></h2>
+              </div>
+            </figcaption>
+          </figure>
+
+          <div class="colonna rivela">
+            <div class="prosa">
+              <blockquote class="citazione">
+                <p>«Molti trascorrono la vita cercando l'Arte più nobile.<br />I Tingard trascorsero secoli scoprendo che non esiste.»</p>
+              </blockquote>
+              <p>Ogni Arte osserva il mondo da una prospettiva diversa.<br />Ogni Arte serve qualcosa che merita di esistere.</p>
+            </div>
+            <div class="assioma">
+              <span class="massima__etichetta">Assioma Fondamentale</span>
+              <p>«Chi conosce soltanto la propria Arte comprende soltanto una parte del mondo.»</p>
+            </div>
+          </div>
+
+          <ul class="arti__griglia rivela" style="margin-top: 3rem">
+            <!-- I — Fabbro -->
+            <li class="arte" data-aperta="false">
+              <h3>
+                <button class="arte__testata" type="button" aria-expanded="false" aria-controls="arte-fabbro">
+                  <svg class="arte__glifo" viewBox="0 0 32 32" aria-hidden="true"><use href="#ar-fabbro" /></svg>
+                  <span class="arte__nome">Il Fabbro<span>Capitolo I</span></span>
+                  <svg class="arte__piu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M12 5v14M5 12h14" />
+                  </svg>
+                </button>
+              </h3>
+              <div class="arte__corpo" id="arte-fabbro">
+                <div>
+                  <div class="arte__interno">
+                    <blockquote class="citazione"><p>«Nulla insegna il cambiamento quanto il metallo.»</p></blockquote>
+                    <p class="fiamma-pannello__desc">Il Fabbro è il Creatore della Trasformazione.</p>
+                    <div class="massima" style="margin-top: 1.25rem">
+                      <span class="massima__etichetta">Massima</span>
+                      <p>«Il metallo non teme il martello.<br />Teme una mano che non sappia usarlo.»</p>
+                    </div>
+                    <aside class="nota">
+                      <svg class="nota__glifo" viewBox="0 0 32 32" aria-hidden="true"><use href="#glifo-custode" /></svg>
+                      <span class="nota__etichetta">Nota del Custode</span>
+                      <p>«Finalmente un capitolo scritto da persone ragionevoli.»</p>
+                      <span class="nota__firma">— Bjornn<span>Custode del Freljord</span></span>
+                    </aside>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <!-- II — Medico -->
+            <li class="arte" data-aperta="false">
+              <h3>
+                <button class="arte__testata" type="button" aria-expanded="false" aria-controls="arte-medico">
+                  <svg class="arte__glifo" viewBox="0 0 32 32" aria-hidden="true"><use href="#ar-medico" /></svg>
+                  <span class="arte__nome">Il Medico<span>Capitolo II</span></span>
+                  <svg class="arte__piu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M12 5v14M5 12h14" />
+                  </svg>
+                </button>
+              </h3>
+              <div class="arte__corpo" id="arte-medico">
+                <div>
+                  <div class="arte__interno">
+                    <blockquote class="citazione"><p>«Chi salva una vita costruisce tempo.»</p></blockquote>
+                    <p class="fiamma-pannello__desc">Il Medico è il Creatore della Continuità.</p>
+                    <div class="massima" style="margin-top: 1.25rem">
+                      <span class="massima__etichetta">Massima</span>
+                      <p>«Ogni vita salvata è un'opera che riceve un'altra possibilità.»</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <!-- III — Ingegnere -->
+            <li class="arte" data-aperta="false">
+              <h3>
+                <button class="arte__testata" type="button" aria-expanded="false" aria-controls="arte-ingegnere">
+                  <svg class="arte__glifo" viewBox="0 0 32 32" aria-hidden="true"><use href="#ar-ingegnere" /></svg>
+                  <span class="arte__nome">L'Ingegnere<span>Capitolo III</span></span>
+                  <svg class="arte__piu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M12 5v14M5 12h14" />
+                  </svg>
+                </button>
+              </h3>
+              <div class="arte__corpo" id="arte-ingegnere">
+                <div>
+                  <div class="arte__interno">
+                    <blockquote class="citazione">
+                      <p>«L'impossibile è soltanto un problema che non ha ancora ricevuto abbastanza attenzione.»</p>
+                    </blockquote>
+                    <div class="massima">
+                      <span class="massima__etichetta">Massima</span>
+                      <p>«Nessun limite è sacro.<br />Soltanto le conseguenze lo sono.»</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <!-- IV — Artista -->
+            <li class="arte" data-aperta="false">
+              <h3>
+                <button class="arte__testata" type="button" aria-expanded="false" aria-controls="arte-artista">
+                  <svg class="arte__glifo" viewBox="0 0 32 32" aria-hidden="true"><use href="#ar-artista" /></svg>
+                  <span class="arte__nome">L'Artista<span>Capitolo IV</span></span>
+                  <svg class="arte__piu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M12 5v14M5 12h14" />
+                  </svg>
+                </button>
+              </h3>
+              <div class="arte__corpo" id="arte-artista">
+                <div>
+                  <div class="arte__interno">
+                    <blockquote class="citazione">
+                      <p>«L'utile mantiene viva una civiltà.<br />Il bello le ricorda perché vivere.»</p>
+                    </blockquote>
+                    <div class="massima">
+                      <span class="massima__etichetta">Massima</span>
+                      <p>«Una civiltà che dimentica la bellezza finirà per dimenticare sé stessa.»</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <!-- V — Cuoco -->
+            <li class="arte" data-aperta="false">
+              <h3>
+                <button class="arte__testata" type="button" aria-expanded="false" aria-controls="arte-cuoco">
+                  <svg class="arte__glifo" viewBox="0 0 32 32" aria-hidden="true"><use href="#ar-cuoco" /></svg>
+                  <span class="arte__nome">Il Cuoco<span>Capitolo V</span></span>
+                  <svg class="arte__piu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M12 5v14M5 12h14" />
+                  </svg>
+                </button>
+              </h3>
+              <div class="arte__corpo" id="arte-cuoco">
+                <div>
+                  <div class="arte__interno">
+                    <blockquote class="citazione"><p>«Nessuna Opera nasce da uno stomaco vuoto.»</p></blockquote>
+                    <div class="massima">
+                      <span class="massima__etichetta">Massima</span>
+                      <p>«Chi prepara un pasto costruisce forza che non vedrà mai.»</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <!-- VI — Marinaio -->
+            <li class="arte" data-aperta="false">
+              <h3>
+                <button class="arte__testata" type="button" aria-expanded="false" aria-controls="arte-marinaio">
+                  <svg class="arte__glifo" viewBox="0 0 32 32" aria-hidden="true"><use href="#ar-marinaio" /></svg>
+                  <span class="arte__nome">Il Marinaio<span>Capitolo VI</span></span>
+                  <svg class="arte__piu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M12 5v14M5 12h14" />
+                  </svg>
+                </button>
+              </h3>
+              <div class="arte__corpo" id="arte-marinaio">
+                <div>
+                  <div class="arte__interno">
+                    <blockquote class="citazione">
+                      <p>«Il mare non rispetta nessuno.<br />Ed è per questo che merita rispetto.»</p>
+                    </blockquote>
+                    <div class="massima">
+                      <span class="massima__etichetta">Massima</span>
+                      <p>«Non tutto deve essere dominato.<br />Alcune cose devono essere comprese.»</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <!-- VII — Maestro -->
+            <li class="arte" data-aperta="false">
+              <h3>
+                <button class="arte__testata" type="button" aria-expanded="false" aria-controls="arte-maestro">
+                  <svg class="arte__glifo" viewBox="0 0 32 32" aria-hidden="true"><use href="#ar-maestro" /></svg>
+                  <span class="arte__nome">Il Maestro<span>Capitolo VII</span></span>
+                  <svg class="arte__piu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M12 5v14M5 12h14" />
+                  </svg>
+                </button>
+              </h3>
+              <div class="arte__corpo" id="arte-maestro">
+                <div>
+                  <div class="arte__interno">
+                    <blockquote class="citazione"><p>«Ogni Arte trova il proprio compimento quando viene trasmessa.»</p></blockquote>
+                    <div class="massima">
+                      <span class="massima__etichetta">Grande Massima</span>
+                      <p>«Un buon Maestro insegna una tecnica.<br />Un grande Maestro insegna un criterio.»</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <!-- VIII — Guerriero -->
+            <li class="arte" data-aperta="false">
+              <h3>
+                <button class="arte__testata" type="button" aria-expanded="false" aria-controls="arte-guerriero">
+                  <svg class="arte__glifo" viewBox="0 0 32 32" aria-hidden="true"><use href="#ar-guerriero" /></svg>
+                  <span class="arte__nome">Il Guerriero<span>Capitolo VIII</span></span>
+                  <svg class="arte__piu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M12 5v14M5 12h14" />
+                  </svg>
+                </button>
+              </h3>
+              <div class="arte__corpo" id="arte-guerriero">
+                <div>
+                  <div class="arte__interno">
+                    <blockquote class="citazione">
+                      <p>«Molti credono che il Guerriero esista per la guerra.<br />I Tingard insegnavano il contrario.»</p>
+                    </blockquote>
+                    <div class="massima">
+                      <span class="massima__etichetta">Massima</span>
+                      <p>«Una lama non misura il proprio valore dal sangue versato.<br />Ma da ciò che ha protetto.»</p>
+                    </div>
+                    <aside class="nota">
+                      <svg class="nota__glifo" viewBox="0 0 32 32" aria-hidden="true"><use href="#glifo-custode" /></svg>
+                      <span class="nota__etichetta">Nota del Custode</span>
+                      <p>«Molti lo dimenticano.»</p>
+                      <span class="nota__firma">— Bjornn<span>Custode del Freljord</span></span>
+                    </aside>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <!-- IX — Custode -->
+            <li class="arte" data-aperta="false">
+              <h3>
+                <button class="arte__testata" type="button" aria-expanded="false" aria-controls="arte-custode">
+                  <svg class="arte__glifo" viewBox="0 0 32 32" aria-hidden="true"><use href="#ar-custode" /></svg>
+                  <span class="arte__nome">Il Custode<span>Capitolo IX</span></span>
+                  <svg class="arte__piu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M12 5v14M5 12h14" />
+                  </svg>
+                </button>
+              </h3>
+              <div class="arte__corpo" id="arte-custode">
+                <div>
+                  <div class="arte__interno">
+                    <blockquote class="citazione"><p>«Creare è difficile.<br />Conservare lo è ancora di più.»</p></blockquote>
+                    <div class="massima">
+                      <span class="massima__etichetta">Massima</span>
+                      <p>«Una conoscenza non tramandata è una conoscenza perduta.»</p>
+                    </div>
+                    <aside class="nota">
+                      <svg class="nota__glifo" viewBox="0 0 32 32" aria-hidden="true"><use href="#glifo-custode" /></svg>
+                      <span class="nota__etichetta">Nota del Custode</span>
+                      <p>«Motivo per cui questo libro esiste ancora.»</p>
+                      <span class="nota__firma">— Bjornn<span>Custode del Freljord</span></span>
+                    </aside>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <!-- X — Costruttore -->
+            <li class="arte" data-aperta="false">
+              <h3>
+                <button class="arte__testata" type="button" aria-expanded="false" aria-controls="arte-costruttore">
+                  <svg class="arte__glifo" viewBox="0 0 32 32" aria-hidden="true"><use href="#ar-costruttore" /></svg>
+                  <span class="arte__nome">Il Costruttore<span>Capitolo X</span></span>
+                  <svg class="arte__piu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M12 5v14M5 12h14" />
+                  </svg>
+                </button>
+              </h3>
+              <div class="arte__corpo" id="arte-costruttore">
+                <div>
+                  <div class="arte__interno">
+                    <blockquote class="citazione"><p>«Ogni opera visibile poggia su opere invisibili.»</p></blockquote>
+                    <div class="massima">
+                      <span class="massima__etichetta">Massima</span>
+                      <p>«Le fondamenta non ricevono applausi.<br />Ma sostengono il mondo.»</p>
+                    </div>
+                    <aside class="nota">
+                      <svg class="nota__glifo" viewBox="0 0 32 32" aria-hidden="true"><use href="#glifo-custode" /></svg>
+                      <span class="nota__etichetta">Nota del Custode</span>
+                      <p>«Vale anche per molte persone.»</p>
+                      <span class="nota__firma">— Bjornn<span>Custode del Freljord</span></span>
+                    </aside>
+                  </div>
+                </div>
+              </div>
+            </li>
+          </ul>
+
+          <div class="colonna rivela" style="margin-top: 3.5rem">
+            <h3 class="capitolo__titolo"><span class="indice">Conclusione</span>Conclusione del Libro Quarto</h3>
+            <div class="prosa">
+              <p>Nessuna Arte è superiore alle altre.</p>
+              <p>Il valore di un'Arte non risiede nello strumento che utilizza.</p>
+              <p>Risiede nel mondo che lascia dietro di sé.</p>
+              <blockquote class="citazione"><p>«Lasciare il mondo più saldo di come lo si è trovato.»</p></blockquote>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== LIBRO V ===================== -->
+      <section class="sezione sezione--alterna" id="libro-v" aria-labelledby="t-libro-v">
+        <div class="involucro">
+          <figure class="apertura rivela">
+            <img src="assets/libro_peso.jpg" alt="Catene e attrezzi pesanti appesi alla parete di una bottega" />
+            <div class="apertura__velo"></div>
+            <figcaption class="apertura__testo">
+              <div class="testata">
+                <p class="testata__numero">Libro Quinto</p>
+                <h2 class="testata__titolo" id="t-libro-v">Del Peso</h2>
+              </div>
+            </figcaption>
+          </figure>
+
+          <div class="colonna">
+            <article class="capitolo rivela">
+              <h3 class="capitolo__titolo"><span class="indice">Introduzione</span></h3>
+              <div class="prosa">
+                <blockquote class="citazione">
+                  <p>
+                    «Ogni uomo desidera essere forte.<br />Pochi comprendono che la forza non consiste nel sollevare un
+                    peso.<br />Consiste nel continuare a portarlo.»
+                  </p>
+                </blockquote>
+                <p>I Tingard insegnavano che ogni cosa degna di valore pesa.</p>
+                <ul class="versi">
+                  <li>Una nave pesa.</li>
+                  <li>Una famiglia pesa.</li>
+                  <li>Una promessa pesa.</li>
+                  <li>Un ideale pesa.</li>
+                </ul>
+              </div>
+              <div class="assioma">
+                <span class="massima__etichetta">Assioma Fondamentale</span>
+                <p>«Se ciò che porti non pesa, probabilmente non è importante.»</p>
+              </div>
+            </article>
+
+            <article class="capitolo rivela">
+              <h3 class="capitolo__titolo"><span class="indice">Capitolo I</span>Del Dovere</h3>
+              <div class="prosa">
+                <blockquote class="citazione">
+                  <p>«Il Dovere non è una catena.<br />È una scelta che continui a rinnovare.»</p>
+                </blockquote>
+              </div>
+              <div class="massima">
+                <span class="massima__etichetta">Massima</span>
+                <p>«Il vero Dovere inizia quando smetti di essere obbligato.»</p>
+              </div>
+              <aside class="nota">
+                <svg class="nota__glifo" viewBox="0 0 32 32" aria-hidden="true"><use href="#glifo-custode" /></svg>
+                <span class="nota__etichetta">Nota del Custode</span>
+                <p>«È anche il momento in cui molti scoprono di non averne mai avuto uno.»</p>
+                <span class="nota__firma">— Bjornn<span>Custode del Freljord</span></span>
+              </aside>
+            </article>
+
+            <article class="capitolo rivela">
+              <h3 class="capitolo__titolo"><span class="indice">Capitolo II</span>Del Comando</h3>
+              <div class="prosa">
+                <blockquote class="citazione"><p>«Chi desidera il comando spesso non ne comprende il costo.»</p></blockquote>
+              </div>
+              <div class="massima">
+                <span class="massima__etichetta">Grande Massima</span>
+                <p>«Se una struttura crolla, la colpa appartiene all'architetto prima che ai mattoni.»</p>
+              </div>
+              <div class="massima">
+                <span class="massima__etichetta">Seconda Massima</span>
+                <p>«Un comandante non possiede il privilegio dell'errore solitario.»</p>
+              </div>
+              <aside class="nota">
+                <svg class="nota__glifo" viewBox="0 0 32 32" aria-hidden="true"><use href="#glifo-custode" /></svg>
+                <span class="nota__etichetta">Nota del Custode</span>
+                <p>«Molti ufficiali preferirebbero dimenticarlo.»</p>
+                <span class="nota__firma">— Bjornn<span>Custode del Freljord</span></span>
+              </aside>
+            </article>
+
+            <article class="capitolo rivela">
+              <h3 class="capitolo__titolo"><span class="indice">Capitolo III</span>Del Sacrificio</h3>
+              <div class="prosa">
+                <blockquote class="citazione"><p>«Ogni opera richiede un prezzo.»</p></blockquote>
+                <p>I Tingard ponevano sempre la stessa domanda:</p>
+                <p class="evidenza">«Per cosa?»</p>
+              </div>
+              <div class="massima">
+                <span class="massima__etichetta">Massima</span>
+                <p>«Diffida di chi ama il sacrificio.<br />Probabilmente non ne ha mai sostenuto il costo.»</p>
+              </div>
+              <aside class="nota">
+                <svg class="nota__glifo" viewBox="0 0 32 32" aria-hidden="true"><use href="#glifo-custode" /></svg>
+                <span class="nota__etichetta">Nota del Custode</span>
+                <p>«O peggio. Lo ha fatto sostenere ad altri.»</p>
+                <span class="nota__firma">— Bjornn<span>Custode del Freljord</span></span>
+              </aside>
+            </article>
+
+            <article class="capitolo rivela">
+              <h3 class="capitolo__titolo"><span class="indice">Capitolo IV</span>Del Restare</h3>
+              <div class="prosa">
+                <blockquote class="citazione"><p>«Partire è facile.<br />Restare richiede carattere.»</p></blockquote>
+              </div>
+              <div class="massima">
+                <span class="massima__etichetta">Massima</span>
+                <p>«La solidità non si misura durante il sole.<br />Si misura durante la tempesta.»</p>
+              </div>
+              <aside class="nota">
+                <svg class="nota__glifo" viewBox="0 0 32 32" aria-hidden="true"><use href="#glifo-custode" /></svg>
+                <span class="nota__etichetta">Nota del Custode</span>
+                <p>«È facile parlare di principi.<br />Più difficile è restare quando iniziano a costare qualcosa.»</p>
+                <span class="nota__firma">— Bjornn<span>Custode del Freljord</span></span>
+              </aside>
+            </article>
+
+            <article class="capitolo rivela">
+              <h3 class="capitolo__titolo"><span class="indice">Capitolo V</span>Dell'Ultimo Peso</h3>
+              <div class="prosa">
+                <blockquote class="citazione"><p>«Anche il più forte dovrà un giorno deporre il proprio carico.»</p></blockquote>
+              </div>
+              <div class="massima">
+                <span class="massima__etichetta">Grande Massima</span>
+                <p>«Se nessuno può sostituirti,<br />allora hai fallito come Maestro.»</p>
+              </div>
+              <div class="massima">
+                <span class="massima__etichetta">Seconda Massima</span>
+                <p>
+                  «Se alla tua partenza tutto crolla,<br />non hai costruito una comunità.<br />Hai costruito una
+                  dipendenza.»
+                </p>
+              </div>
+              <aside class="nota">
+                <svg class="nota__glifo" viewBox="0 0 32 32" aria-hidden="true"><use href="#glifo-custode" /></svg>
+                <span class="nota__etichetta">Nota del Custode</span>
+                <p>«Sto ancora cercando di capire se questa sia una lezione o un avvertimento.»</p>
+                <span class="nota__firma">— Bjornn<span>Custode del Freljord</span></span>
+              </aside>
+            </article>
+
+            <article class="capitolo rivela">
+              <h3 class="capitolo__titolo"><span class="indice">Chiusura</span>Chiusura del Libro Quinto</h3>
+              <div class="prosa">
+                <p>Ogni uomo porta dei pesi.</p>
+                <ul class="versi">
+                  <li>Alcuni scelti.</li>
+                  <li>Alcuni ricevuti.</li>
+                  <li>Alcuni inevitabili.</li>
+                </ul>
+                <blockquote class="citazione">
+                  <p>«Non chiederti come vivere senza pesi.<br />Chiediti quali pesi meritino di essere portati.»</p>
+                </blockquote>
+              </div>
+              <aside class="nota">
+                <svg class="nota__glifo" viewBox="0 0 32 32" aria-hidden="true"><use href="#glifo-custode" /></svg>
+                <span class="nota__etichetta">Ultima Nota del Custode</span>
+                <p>«Ho trascorso molti anni credendo che la forza consistesse nel sopportare tutto da solo.</p>
+                <p>Oggi credo che la forza consista nel sapere cosa portare.</p>
+                <p>E cosa affidare agli altri.»</p>
+                <span class="nota__firma">— Bjornn<span>Custode del Freljord</span></span>
+              </aside>
+            </article>
+          </div>
+
+          <div class="colonna--centro rivela" style="text-align: center; margin-top: 3.5rem">
+            <p class="etichetta etichetta--oro">Epilogo</p>
+            <div class="prosa" style="margin-top: 1.5rem">
+              <p style="margin-inline: auto">Quando un uomo comprende il Peso,<br />comprende anche l'Ardore.</p>
+              <p style="margin-inline: auto">Quando comprende l'Ardore,<br />comprende le Opere.</p>
+              <p style="margin-inline: auto">Quando comprende le Opere,<br />comprende i Creatori.</p>
+              <p style="margin-inline: auto">
+                E quando comprende i Creatori,<br />comprende che nessuna grande opera è mai stata costruita da una sola
+                persona.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== APPENDICI ===================== -->
+      <section class="sezione" id="appendici" aria-labelledby="t-appendici">
+        <div class="involucro">
+          <header class="testata rivela">
+            <p class="testata__numero">Appendici</p>
+            <h2 class="testata__titolo" id="t-appendici">Il Giuramento e le Massime</h2>
+          </header>
+
+          <!-- Appendice I -->
+          <div class="rivela" style="margin-bottom: 5rem">
+            <h3 class="capitolo__titolo" style="margin-bottom: 2rem">
+              <span class="indice">Appendice I</span>Il Giuramento dell'Ardore
+            </h3>
+
+            <div class="giuramento">
+              <div class="lettore" id="lettore" data-stato="pausa">
+                <p class="lettore__titolo">Recita il Giuramento</p>
+                <button class="lettore__btn" type="button" id="lettore-btn" aria-label="Riproduci il Giuramento dell'Ardore">
+                  <svg class="icona-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M7 4.5l13 7.5-13 7.5z" />
+                  </svg>
+                  <svg class="icona-pausa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M7 4.5h4v15H7zM13 4.5h4v15h-4z" />
+                  </svg>
+                </button>
+                <p class="lettore__stato" id="lettore-stato" aria-live="polite">Voce del Custode</p>
+
+                <div
+                  class="lettore__barra"
+                  id="lettore-barra"
+                  role="slider"
+                  tabindex="0"
+                  aria-label="Avanzamento della recitazione"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow="0"
+                  aria-valuetext="0 per cento"
+                >
+                  <div class="lettore__riempimento" id="lettore-riempimento"></div>
+                </div>
+                <div class="lettore__tempo">
+                  <span id="lettore-corrente">0:00</span><span id="lettore-durata">0:00</span>
+                </div>
+
+                <audio id="giuramento-audio" src="assets/giuramento.mp3" preload="metadata"></audio>
+              </div>
+
+              <ol class="giuramento__righe" id="giuramento-righe">
+                <li data-attiva="false">Giuro di creare più di quanto distrugga.</li>
+                <li data-attiva="false">Giuro di lasciare il mondo più saldo di come l'ho trovato.</li>
+                <li data-attiva="false">Giuro di insegnare ciò che ho appreso.</li>
+                <li data-attiva="false">Giuro di non temere la correzione.</li>
+                <li data-attiva="false">Giuro di custodire l'Ardore fino al mio ultimo respiro.</li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- Appendice II -->
+          <div class="rivela">
+            <h3 class="capitolo__titolo" style="margin-bottom: 2rem">
+              <span class="indice">Appendice II</span>Le Massime Tingard
+            </h3>
+
+            <div class="massime" id="massime">
+              <div>
+                <div class="massime__pila" id="massime-pila" aria-live="polite">
+                  <div class="massime__voce" data-attiva="true"><p>Non distruggere ciò che non sapresti ricostruire.</p></div>
+                  <div class="massime__voce"><p>L'Ardore non è il fuoco.<em>È la scelta di alimentarlo.</em></p></div>
+                  <div class="massime__voce"><p>La costanza è una forma di coraggio.</p></div>
+                  <div class="massime__voce"><p>Correggi l'errore.<em>Non umiliare chi l'ha commesso.</em></p></div>
+                  <div class="massime__voce">
+                    <p>Le fondamenta non ricevono applausi.<em>Eppure sostengono il mondo.</em></p>
+                  </div>
+                  <div class="massime__voce"><p>L'opera più difficile da forgiare è un uomo migliore di te.</p></div>
+                </div>
+
+                <div class="massime__punti" role="tablist" aria-label="Scegli una Massima" id="massime-punti">
+                  <button class="massime__punto" type="button" role="tab" aria-selected="true" aria-label="Massima 1"></button>
+                  <button class="massime__punto" type="button" role="tab" aria-selected="false" tabindex="-1" aria-label="Massima 2"></button>
+                  <button class="massime__punto" type="button" role="tab" aria-selected="false" tabindex="-1" aria-label="Massima 3"></button>
+                  <button class="massime__punto" type="button" role="tab" aria-selected="false" tabindex="-1" aria-label="Massima 4"></button>
+                  <button class="massime__punto" type="button" role="tab" aria-selected="false" tabindex="-1" aria-label="Massima 5"></button>
+                  <button class="massime__punto" type="button" role="tab" aria-selected="false" tabindex="-1" aria-label="Massima 6"></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- A chi appartiene -->
+          <div class="colonna--centro rivela" style="text-align: center; margin-top: 5rem">
+            <p class="etichetta etichetta--acciaio">A chi appartiene questa Enciclopedia</p>
+            <div class="prosa" style="margin-top: 1.75rem">
+              <p style="margin-inline: auto">Questa Enciclopedia non appartiene ai Tingard.</p>
+              <p style="margin-inline: auto">Non appartiene ai Custodi.</p>
+              <p style="margin-inline: auto">Non appartiene ai suoi autori.</p>
+              <p class="evidenza" style="margin-inline: auto">
+                Appartiene a chiunque scelga di creare invece di distruggere.
+              </p>
+              <p style="margin-inline: auto">E se un giorno la migliorerete,<br />allora avrete compreso il suo vero scopo.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== IL CUSTODE ===================== -->
+      <section class="sezione sezione--alterna" id="custode" aria-labelledby="t-custode">
+        <div class="involucro">
+          <div class="custode">
+            <figure class="custode__ritratto rivela">
+              <img
+                src="assets/custode_bjornn.jpg"
+                alt="Bjornn, Custode del Freljord: Mink cornuto di quattro metri con lunga barba bianca intrecciata"
+              />
+              <figcaption>Bjornn · Custode del Freljord</figcaption>
+            </figure>
+
+            <div class="rivela">
+              <header class="testata">
+                <p class="testata__numero">Il Custode</p>
+                <h2 class="testata__titolo" id="t-custode">Postfazione del Custode</h2>
+              </header>
+
+              <div class="prosa">
+                <p>Se state leggendo queste pagine, allora i Tingard sono sopravvissuti.</p>
+                <p>Non perché le loro città esistano ancora.<br />Non perché le loro navi navighino ancora.</p>
+                <p class="evidenza">Ma perché qualcuno ha scelto di creare invece di distruggere.</p>
+                <p>Questo è sempre stato l'Ardore.</p>
+                <p>Questo sarà sempre l'Ardore.</p>
+              </div>
+
+              <p class="nota__firma" style="margin-top: 2.5rem; font-size: var(--text-lg)">
+                — Bjornn<span>Custode del Freljord</span>
+              </p>
+            </div>
+          </div>
+
+          <figure class="apertura rivela" style="margin-top: 4rem; margin-bottom: 0">
+            <img src="assets/freljord_villaggio.jpg" alt="Il villaggio dei Tingard sotto la neve del Freljord" />
+            <div class="apertura__velo"></div>
+            <figcaption class="apertura__testo">
+              <p class="etichetta etichetta--acciaio">Freljord</p>
+              <p style="color: var(--pergamena); font-family: var(--font-display); font-size: var(--text-lg); font-style: italic; margin-top: 0.5rem">
+                Ciò che resta del villaggio dei Tingard.
+              </p>
+            </figcaption>
+          </figure>
+
+          <div class="chiusura-finale rivela">
+            <div class="rombo" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2">
+                <path d="M7 1l6 6-6 6-6-6z" />
+              </svg>
+            </div>
+            <p>«Le fiamme più importanti non sono quelle che illuminano.<br />Sono quelle che sopravvivono.»</p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="colophon">
+        <svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true"><use href="#glifo-marchio" /></svg>
+        <p>Enciclopedia Tingard · Ultima Edizione Conservata</p>
+        <p>Custodita nel Freljord, Nuovo Mondo</p>
+      </footer>
     </div>
-    <h2 class="subtitle">
-        Ultima Edizione Conservata
-    </h2>
 
-    <h1>
-        ENCICLOPEDIA<br>
-        TINGARD
-    </h1>
-
-    <div class="line"></div>
-
-    <blockquote>
-
-        Le fiamme più importanti<br>
-        non sono quelle che illuminano.<br><br>
-
-        Sono quelle che sopravvivono.
-
-    </blockquote>
-
-    <button id="enter">
-
-        Entra nel Santuario
-
-    </button>
-
-</main>
-
-<script src="script.js"></script>
-
-</body>
+    <script src="js/main.js" defer></script>
+  </body>
 </html>
